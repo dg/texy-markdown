@@ -9,7 +9,7 @@ namespace Texy\Markdown\Parsing;
 
 use Texy\Nodes\ContentNode;
 use Texy\Nodes\LinkNode;
-use function array_key_exists;
+use function array_key_exists, strlen;
 
 
 /**
@@ -26,6 +26,9 @@ final class ParseState
 
 	/** @var array<string, array{url: string, title: ?string}> */
 	private array $definitions = [];
+
+	/** how many bytes the references may still add to the document */
+	private int $expansion = 0;
 
 	/** @var array<string, ContentNode>  texts of links parsed in the inline content being read, by their position */
 	private array $linkTexts = [];
@@ -112,6 +115,16 @@ final class ParseState
 	}
 
 
+	/**
+	 * Limits what the URLs and titles of definitions add to the document by being referred to
+	 * over and over, to its own length, but at least 100 kB.
+	 */
+	public function limitExpansion(int $length): void
+	{
+		$this->expansion = max($length, 100_000);
+	}
+
+
 	/** The first definition of a label wins. */
 	public function addDefinition(string $label, string $url, ?string $title): void
 	{
@@ -119,9 +132,19 @@ final class ParseState
 	}
 
 
-	/** @return ?array{url: string, title: ?string} */
+	/**
+	 * The definition of a reference, counted against the limit, or null when there is none or the limit is reached.
+	 * @return ?array{url: string, title: ?string}
+	 */
 	public function findDefinition(string $label): ?array
 	{
-		return $this->definitions[Escaping::normalizeLabel($label)] ?? null;
+		$definition = $this->definitions[Escaping::normalizeLabel($label)] ?? null;
+		$length = strlen($definition['url'] ?? '') + strlen($definition['title'] ?? '');
+		if ($length > $this->expansion) {
+			return null;
+		}
+
+		$this->expansion -= $length;
+		return $definition;
 	}
 }

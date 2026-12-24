@@ -169,6 +169,8 @@ and each looks like something to simplify:
   text of a refused one is tried again and the resolver is called once per link. Positions are
   local to one piece of inline content: `InlineParsePass` drops what is kept before each one, or
   two paragraphs would share nodes.
+- **A definition is written once and referred to many times,** so the output could grow with the
+  square of the source. `ParseState::findDefinition()` counts the bytes the references add.
 - **`EmphasisPass` keeps the children and the delimiter runs as linked lists.** Taking a pair
   out of an array rebuilds it, which makes the pairing quadratic.
 - **A paragraph grows by `OffsetMap::add()`**, not by building its map again for every line.

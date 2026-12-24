@@ -22,6 +22,7 @@ use Texy\Parsing\ParseContext;
 use Texy\Passes\DocumentPasses;
 use Texy\Stage;
 use Texy\UrlPolicy;
+use function strlen;
 
 
 /**
@@ -147,6 +148,7 @@ final class Markdown
 			$this->config->validate();
 			$this->allowedSyntax = $this->engine->completeAllowed($this->allowedSyntax);
 			$this->state->reset();
+			$this->state->limitExpansion(strlen($text));
 			return $this->engine->parse(self::normalize($text), $this->allowedSyntax, inlineDeferral: DeferredNode::wrap(...));
 
 		} finally {

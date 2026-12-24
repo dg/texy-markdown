@@ -144,3 +144,19 @@ test('the text of a link is not shared between two paragraphs', function () {
 	Assert::same(2, $texts[0]->range->offset);
 	Assert::same(12, $texts[1]->range->offset);
 });
+
+
+test('references to a long definition stop at a limit', function () {
+	$markdown = new Markdown;
+	$count = fn(string $source) => count($markdown->parse($source)->find(Texy\Nodes\LinkNode::class));
+	$document = fn(int $length, int $references) => '[a]: ' . str_repeat('b', $length) . "\n\n" . str_repeat('[a] ', $references);
+
+	// 100 kB in a short document, its own length in a longer one
+	Assert::same(100, $count($document(1000, 100)));
+	Assert::same(100, $count($document(1000, 200)));
+	Assert::same(204, $count($document(1000, 50_800)));
+
+	// a reference over the limit is text, the first one never is
+	Assert::same(1, $count($document(200_000, 3)));
+	Assert::same('a [a] [a]', $markdown->parse($document(200_000, 3))->content->getPlainText());
+});

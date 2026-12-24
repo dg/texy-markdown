@@ -19,6 +19,8 @@ length suggests, or keep out of the HTML what is not valid there:
 - Brackets in the text of a link and parentheses in its destination nest at most 32 levels
   deep (`Parsing\Patterns::MaxNesting`); a link nested deeper is text. The specification
   allows such a limit for the parentheses only.
+- The URLs and titles of link reference definitions may add as many bytes to the document by
+  being referred to as the document has, but at least 100 kB; a reference over that is text.
 - Control characters other than tab, newline and form feed are removed from the input, as
   Texy removes them; the specification only replaces NUL.
 
