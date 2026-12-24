@@ -181,7 +181,7 @@ and each looks like something to simplify:
   underline follows is skipped whole with `(*SKIP)(*FAIL)`, since none of its lines starts a
   heading either. The closing hashes of an ATX heading are cut off in its handler: a lazy
   content followed by them costs the square of the line.
-- **Every construct of raw HTML in a block is searched for on its own.** The end a comment lacks
+- **Every construct of raw HTML is searched for on its own.** The end a comment lacks
   is lacked by every later one too, so `(*SKIP)` gives up the rest of the text at once. In one
   common pattern it would skip the tags in that rest as well.
 - **Brackets and parentheses do not recurse.** `Patterns::buildNested()` unrolls them to

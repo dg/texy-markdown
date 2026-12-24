@@ -49,8 +49,7 @@ final class HtmlModule extends Texy\Module
 
 		$engine->addInline(
 			Syntax::HtmlInline,
-			// the constructs share one pattern, where (*SKIP) of one would step over the others
-			'~' . str_replace('(*SKIP)', '', implode('|', Patterns::RawHtml)) . '~',
+			array_map(fn($pattern) => "~$pattern~", Patterns::RawHtml),
 			$this->parseInline(...),
 		);
 	}

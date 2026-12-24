@@ -13,7 +13,7 @@
 	"require": {
 		"php": "8.4 - 8.6",
 		"ext-mbstring": "*",
-		"texy/texy": "^4.0"
+		"texy/texy": "^4.0.1"
 	},
 	"require-dev": {
 		"nette/tester": "^2.7",

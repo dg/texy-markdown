@@ -102,3 +102,10 @@ test('a construct without an end does not hide those behind it', function () {
 	Assert::same("<p>x &lt;!-- <b>y</b></p>\n", convertInTime('x <!-- <b>y</b>'));
 	Assert::same("<div>&lt;!-- <b>y</b></div>\n", convertInTime("<div>\n<!-- <b>y</b></div>"));
 });
+
+
+test('constructs of raw HTML without an end in a text', function () {
+	Assert::contains('&lt;!--&lt;!--', convertInTime('a ' . str_repeat('<!--', 20_000) . ' >'));
+	Assert::contains('&lt;?&lt;?', convertInTime('a ' . str_repeat('<?', 40_000) . '>'));
+	Assert::contains('&lt;![CDATA[&lt;![CDATA[', convertInTime('a ' . str_repeat('<![CDATA[', 15_000) . '>'));
+});
