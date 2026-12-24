@@ -35,6 +35,10 @@ sections:
 | Autolinks without pointy brackets | `Syntax::AutolinkExtended` |
 | Disallowed raw HTML | `Syntax::TagFilter` |
 
+A body row shorter than the header is completed with empty cells, as the specification asks, but
+all the tables of a document get at most 10 000 of them (`Parsing\ParseState::MaxAddedCells`);
+the rows after that stay short, which a browser shows the same.
+
 Enable them all with `Markdown::gfm()`, or any subset through `$allowedSyntax`. They are
 registered even in the plain constructor and simply left off, so the two flavours share
 one engine — and one collision-resolution order, which is the part that could otherwise

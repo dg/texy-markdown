@@ -21,6 +21,9 @@ use function array_key_exists;
  */
 final class ParseState
 {
+	/** Short rows of tables are completed with at most this many cells in a document; a short text could ask for millions. */
+	public const MaxAddedCells = 10_000;
+
 	/** @var array<string, array{url: string, title: ?string}> */
 	private array $definitions = [];
 
@@ -33,11 +36,26 @@ final class ParseState
 	/** @var array<int, true>  brackets of image references without a definition in the inline content being read, by their position */
 	private array $imageBrackets = [];
 
+	private int $addedCells = 0;
+
 
 	public function reset(): void
 	{
+		$this->addedCells = 0;
 		$this->definitions = [];
 		$this->forgetPositions();
+	}
+
+
+	/** Counts the cells completing a row of a table, or refuses them over the limit of the document. */
+	public function addCells(int $count): bool
+	{
+		if ($this->addedCells + $count > self::MaxAddedCells) {
+			return false;
+		}
+
+		$this->addedCells += $count;
+		return true;
 	}
 
 

@@ -299,7 +299,7 @@ final class Markdown
 			new Modules\LinkModule($this->state, $this->config),
 			new Modules\EmphasisModule,
 			new Modules\EntityModule,
-			new Modules\TableModule,
+			new Modules\TableModule($this->state),
 		];
 	}
 

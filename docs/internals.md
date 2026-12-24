@@ -184,6 +184,9 @@ and each looks like something to simplify:
   common pattern it would skip the tags in that rest as well.
 - **Brackets and parentheses do not recurse.** `Patterns::buildNested()` unrolls them to
   `Patterns::MaxNesting` levels; a run nested deeper is not a link.
+- **The cells completing short rows are counted.** A header of *k* columns and *m* rows of one
+  character make *k·m* cells, so `ParseState::addCells()` allows a limited number of them in
+  a document.
 
 Blocks nest to `Texy\Parsing\ParseContext::MaxDepth` levels; deeper content is a paragraph.
 

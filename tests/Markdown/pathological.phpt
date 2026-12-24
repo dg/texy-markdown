@@ -55,6 +55,25 @@ test('quotes nest to the depth the engine allows, the rest is their text', funct
 });
 
 
+test('short rows are completed with a limited number of cells', function () {
+	$markdown = Markdown::gfm();
+	$limit = Texy\Markdown\Parsing\ParseState::MaxAddedCells;
+	$count = fn(string $source) => count($markdown->parse($source)->find(Texy\Nodes\TableCellNode::class));
+	$table = fn(int $columns, int $rows) => str_repeat('|a', $columns) . "\n"
+		. str_repeat('|-', $columns) . "\n"
+		. str_repeat("|b\n", $rows);
+
+	// a row that would exceed the limit stays short
+	Assert::same(101 * 101, $count($table(101, 100)));
+	Assert::same(101 * 101 + 5, $count($table(101, 105)));
+	Assert::same(101 + $limit + 1000, $count($table(101, 1000)));
+
+	// the limit is common to all the tables, a new document starts from zero
+	Assert::same(101 * 101 + 2 + 3, $count($table(101, 100) . "\n" . $table(2, 3)));
+	Assert::same(2 + 6, $count($table(2, 3)));
+});
+
+
 test('a paragraph of thousands of lines and a line of thousands of stars are read', function () {
 	// a backtracking pattern of the setext heading or of the thematic break exhausts the stack of PCRE on both
 	$markdown = new Markdown;

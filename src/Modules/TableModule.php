@@ -10,6 +10,7 @@ namespace Texy\Markdown\Modules;
 use Texy;
 use Texy\Markdown\Parsing\DeferredNode;
 use Texy\Markdown\Parsing\Lines;
+use Texy\Markdown\Parsing\ParseState;
 use Texy\Markdown\Parsing\Patterns;
 use Texy\Markdown\Syntax;
 use Texy\Modifier;
@@ -31,6 +32,12 @@ use function count, strlen;
  */
 final class TableModule extends Texy\Module
 {
+	public function __construct(
+		private ParseState $state,
+	) {
+	}
+
+
 	public function register(Engine $engine): void
 	{
 		// the match spans the header and the delimiter row: it is the delimiter row that
@@ -77,7 +84,11 @@ final class TableModule extends Texy\Module
 
 			$end = $lineOffset + strlen($line);
 			$cells = array_slice(self::splitRow($line, $lineOffset), 0, count($aligns));
-			$cells = array_pad($cells, count($aligns), ['', new Range($end, 0)]);
+			$missing = count($aligns) - count($cells);
+			if ($missing > 0 && $this->state->addCells($missing)) { // over the limit the row stays short
+				$cells = array_pad($cells, count($aligns), ['', new Range($end, 0)]);
+			}
+
 			$rows[] = self::createRow($cells, $aligns, new Range($lineOffset, strlen($line)), header: false);
 		}
 
@@ -133,7 +144,7 @@ final class TableModule extends Texy\Module
 			}
 
 			$nodes[] = new Nodes\TableCellNode(
-				self::unescapePipes($cell, $cellRange->offset),
+				$cell === '' ? new Nodes\ContentNode : self::unescapePipes($cell, $cellRange->offset),
 				1,
 				1,
 				$header,
