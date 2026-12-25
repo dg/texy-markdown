@@ -67,10 +67,9 @@ final class LinkDefinitionPass
 
 		$text = $deferred->text;
 		$consumed = 0;
-		while (($definition = self::match(substr($text, $consumed))) !== null) {
-			[$length, $label, $dest, $title] = $definition;
+		while (($definition = self::match($text, $consumed)) !== null) {
+			[$consumed, $label, $dest, $title] = $definition;
 			$this->state->addDefinition($label, Escaping::cleanDestination($dest), Escaping::cleanTitle($title));
-			$consumed += $length;
 		}
 
 		if ($consumed === 0) {
@@ -84,12 +83,12 @@ final class LinkDefinitionPass
 
 
 	/**
-	 * One definition at the start of $text.
-	 * @return ?array{int, string, string, ?string}  consumed length, label, destination, title
+	 * One definition at the position $pos of $text.
+	 * @return ?array{int, string, string, ?string}  position after it, label, destination, title
 	 */
-	private static function match(string $text): ?array
+	private static function match(string $text, int $pos): ?array
 	{
-		if (!preg_match('~^[ ]{0,3}\[(' . Patterns::LinkLabel . ')\]:~', $text, $m)) {
+		if (!preg_match('~[ ]{0,3}\[(' . Patterns::LinkLabel . ')\]:~A', $text, $m, 0, $pos)) {
 			return null;
 		}
 
@@ -98,7 +97,7 @@ final class LinkDefinitionPass
 			return null;
 		}
 
-		$pos = self::skipSpaces($text, strlen($m[0]));
+		$pos = self::skipSpaces($text, $pos + strlen($m[0]));
 		if (!preg_match('~<(?:[^<>\n\\\]++|\\\.)*+>|[^\s<[:cntrl:]][^\s[:cntrl:]]*~A', $text, $d, 0, $pos)) {
 			return null;
 		}

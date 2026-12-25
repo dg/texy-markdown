@@ -44,6 +44,16 @@ test('spaces in a delimiter row', function () {
 });
 
 
+test('blank lines inside a list item', function () {
+	$source = '- a' . str_repeat("\n", 60_000) . '  b';
+
+	Assert::same(Markdown::gfm()->toHtml("- a\n\n  b"), convertInTime($source));
+
+	// only an item without content is ended by a second blank line
+	Assert::same(Markdown::gfm()->toHtml("- b\n\n  c"), convertInTime("-\n  b\n\n  c"));
+});
+
+
 test('deep indentation', function () {
 	$source = "- a\n" . str_repeat(' ', 120_000) . 'b';
 

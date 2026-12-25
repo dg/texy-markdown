@@ -9,6 +9,7 @@ namespace Texy\Markdown\Parsing;
 
 use Texy\Nodes;
 use Texy\Parsing\ParseContext;
+use function count;
 
 
 /**
@@ -27,7 +28,7 @@ final class Paragraphs
 	public static function precedingAt(ParseContext $context, int $offset): ?Nodes\ParagraphNode
 	{
 		$nodes = $context->getBlockParser()->getNodes();
-		$previous = end($nodes) ?: null;
+		$previous = $nodes[count($nodes) - 1] ?? null; // end() would copy the array
 		return $previous instanceof Nodes\ParagraphNode
 			&& $previous->range !== null
 			&& $previous->range->offset + $previous->range->length + 1 === $offset

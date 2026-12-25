@@ -74,7 +74,7 @@ final class ListModule extends Texy\Module
 		$loose = false;
 		$state = new LineState;
 		$end = $offsets[0];
-		$startedBlank = false;
+		$empty = $startedBlank = false;
 
 		while (($l = Lines::next($parser, $lineOffset)) !== null) {
 			if (trim($l) === '') {
@@ -87,7 +87,7 @@ final class ListModule extends Texy\Module
 				$state->feed('');
 				// an item may begin with at most one blank line; a further one ends it,
 				// though a marker after it still continues the list
-				if (trim(implode('', array_column($current, 'content'))) === '') {
+				if ($empty) {
 					$startedBlank = true;
 				} else {
 					$current[] = ['content' => '', 'offset' => $lineOffset + strlen($l)];
@@ -119,10 +119,11 @@ final class ListModule extends Texy\Module
 				$width = strlen($marker[1]) + strlen($marker[2]);
 				// the whitespace after the marker counts in columns, not bytes
 				$spaces = Indentation::width($marker[3], $width);
+				$empty = trim($rest) === '';
 
 				// more than four spaces after the marker mean an indented code block,
 				// and a marker with nothing after it owns exactly one column of content
-				$contentIndent = $spaces > Indentation::TabStop || trim($rest) === ''
+				$contentIndent = $spaces > Indentation::TabStop || $empty
 					? $width + 1
 					: $width + $spaces;
 				if ($spaces > Indentation::TabStop) {
@@ -153,6 +154,7 @@ final class ListModule extends Texy\Module
 				$content = Indentation::strip($l, $contentIndent);
 				$current[] = ['content' => $content, 'offset' => max($lineOffset, $lineOffset + strlen($l) - strlen($content))];
 				$state->feed($content);
+				$empty = false;
 				$blanks = 0;
 				$end = $lineOffset + strlen($l);
 				continue;
