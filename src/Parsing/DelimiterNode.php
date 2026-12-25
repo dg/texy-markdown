@@ -30,16 +30,22 @@ final class DelimiterNode extends InlineNode
 	public function __construct(
 		public string $text,
 		string $before,
-		string $after,
+		private string $after,
 		public ?Range $range = null,
 	) {
 		$this->char = $text[0];
 		$this->origLength = $this->remaining = strlen($text);
+		$this->setBefore($before);
+	}
 
+
+	/** Classifies the run by the character in front of it, which a run parsed apart from it does not see. */
+	public function setBefore(string $before): void
+	{
 		$beforeWs = $before === '' || (bool) preg_match('~^\s$~u', $before);
-		$afterWs = $after === '' || (bool) preg_match('~^\s$~u', $after);
+		$afterWs = $this->after === '' || (bool) preg_match('~^\s$~u', $this->after);
 		$beforePunct = !$beforeWs && (bool) preg_match('~^[\p{P}\p{S}]$~u', $before);
-		$afterPunct = !$afterWs && (bool) preg_match('~^[\p{P}\p{S}]$~u', $after);
+		$afterPunct = !$afterWs && (bool) preg_match('~^[\p{P}\p{S}]$~u', $this->after);
 
 		$leftFlanking = !$afterWs && (!$afterPunct || $beforeWs || $beforePunct);
 		$rightFlanking = !$beforeWs && (!$beforePunct || $afterWs || $afterPunct);

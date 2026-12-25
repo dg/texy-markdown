@@ -8,6 +8,7 @@
 namespace Texy\Markdown\Modules;
 
 use Texy;
+use Texy\Markdown\Parsing\DelimiterNode;
 use Texy\Markdown\Syntax;
 use Texy\Nodes;
 use Texy\Parsing\Engine;
@@ -128,9 +129,12 @@ final class AutolinkModule extends Texy\Module
 
 		// the parser consumes the whole match, so what the link gave back is emitted
 		// as a sequence beside it - and parsed, because it may close an emphasis
-		$sequence = new Nodes\ContentNode([$link]);
-		array_push($sequence->children, ...$ctx->parseInline($rest, $offsets[0] + strlen($text))->children);
-		return $sequence;
+		$following = $ctx->parseInline($rest, $offsets[0] + strlen($text))->children;
+		if ($following[0] instanceof DelimiterNode) {
+			$following[0]->setBefore(mb_substr($text, -1));
+		}
+
+		return new Nodes\ContentNode([$link, ...$following]);
 	}
 
 
