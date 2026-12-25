@@ -79,3 +79,16 @@ test('what a link does not end with', function () {
 test('spaces inside a line', function () {
 	Assert::same("<p>a b c</p>\n", convertInTime('a' . str_repeat(' ', 70_000) . "b\nc"));
 });
+
+
+test('constructs without an end in an HTML block', function () {
+	Assert::contains('&lt;!--&lt;!--', convertInTime("<div>\n" . str_repeat('<!--', 20_000)));
+	Assert::contains('&lt;?&lt;?', convertInTime("<div>\n" . str_repeat('<?', 40_000)));
+	Assert::contains('&lt;![CDATA[&lt;![CDATA[', convertInTime("<div>\n" . str_repeat('<![CDATA[', 15_000)));
+});
+
+
+test('a construct without an end does not hide those behind it', function () {
+	Assert::same("<p>x &lt;!-- <b>y</b></p>\n", convertInTime('x <!-- <b>y</b>'));
+	Assert::same("<div>&lt;!-- <b>y</b></div>\n", convertInTime("<div>\n<!-- <b>y</b></div>"));
+});

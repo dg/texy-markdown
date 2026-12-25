@@ -78,9 +78,10 @@ final class HtmlNodes
 	public static function parseBlock(string $code): Nodes\ContentNode
 	{
 		$nodes = [];
+		$tokens = array_fill_keys([...Patterns::RawHtml, Helpers::EntityPattern], [-1, '']);
 		$pos = 0;
-		while (preg_match('~' . Patterns::RawHtml . '|' . Helpers::EntityPattern . '~', $code, $m, PREG_OFFSET_CAPTURE, $pos)) {
-			[$token, $start] = $m[0];
+		while (($match = self::findToken($code, $pos, $tokens)) !== null) {
+			[$start, $token] = $match;
 			self::addText($nodes, substr($code, $pos, $start - $pos), $pos);
 			$pos = $start + strlen($token);
 
@@ -110,6 +111,27 @@ final class HtmlNodes
 
 		self::addText($nodes, substr($code, $pos), $pos);
 		return new Nodes\ContentNode($nodes);
+	}
+
+
+	/**
+	 * The nearest token at or after $pos.
+	 * @param  array<string, array{int, string}>  $tokens  pattern => offset and text of its nearest match
+	 * @return ?array{int, string}
+	 */
+	private static function findToken(string $code, int $pos, array &$tokens): ?array
+	{
+		foreach ($tokens as $pattern => [$start]) {
+			if ($start >= $pos) {
+				continue;
+			} elseif (preg_match("~$pattern~", $code, $m, PREG_OFFSET_CAPTURE, $pos)) {
+				$tokens[$pattern] = [$m[0][1], $m[0][0]];
+			} else {
+				unset($tokens[$pattern]); // it has none further on either
+			}
+		}
+
+		return $tokens ? min($tokens) : null;
 	}
 
 

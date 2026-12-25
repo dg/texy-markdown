@@ -43,9 +43,18 @@ final class Patterns
 	public const CloseTag = '</' . self::TagName . '[ \t\n]*>';
 	public const CloseTagSingleLine = '</' . self::TagName . '[ \t]*>';
 
-	/** Any construct of raw HTML that is not a block start: tag, comment, instruction, declaration or CDATA. */
-	public const RawHtml = self::OpenTag . '|' . self::CloseTag . '|<!-->|<!--->|<!--(?:[^-]++|-(?!->))*+-->'
-		. '|<\?[\s\S]*?\?>|<![A-Za-z][^>]*>|<!\[CDATA\[[\s\S]*?\]\]>';
+	/**
+	 * The constructs of raw HTML that are not a block start: tag, comment, instruction, declaration and CDATA.
+	 * Where the end of one is missing, (*SKIP) steps over the rest of the text, the other constructs
+	 * in it included, so each has to be searched for on its own.
+	 */
+	public const RawHtml = [
+		self::OpenTag . '|' . self::CloseTag,
+		'<!-->|<!--->|<!--(?:[^-]++|-(?!->))*+(*SKIP)-->',
+		'<\?(?:[^?]++|\?(?!>))*+(*SKIP)\?>',
+		'<![A-Za-z][^>]*+(*SKIP)>',
+		'<!\[CDATA\[(?:[^\]]++|\](?!\]>))*+(*SKIP)\]\]>',
+	];
 
 	/** Brackets and parentheses nest at most this deep; the specification allows a limit for the parentheses of a destination only. */
 	public const MaxNesting = 32;
