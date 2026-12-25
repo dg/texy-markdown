@@ -38,8 +38,8 @@ final class TableModule extends Texy\Module
 		// be recognized without the other
 		$engine->addBlock(
 			Syntax::Table,
-			'~^(?!' . Patterns::BlockStarts . ')(?!' . Patterns::LazyMarker . ')([ ]{0,3}[^\n]*\|[^\n]*)\n'
-			. '[ ]{0,3}\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*+:?-++:?[ \t]*+)*+\|?[ \t]*$~',
+			'~^(?!' . Patterns::BlockStarts . ')(?!' . Patterns::LazyMarker . ')([^\n|]*+\|[^\n]*+)\n'
+			. '[ ]{0,3}\|?[ \t]*+:?-++:?[ \t]*+(?:\|[ \t]*+:?-++:?[ \t]*+)*+\|?[ \t]*$~',
 			$this->parse(...),
 		);
 	}

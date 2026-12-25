@@ -157,8 +157,8 @@ policy cannot remove its checkbox.
 ## Short input that must stay cheap
 
 The parser reads untrusted text, so no construct may cost more than its length suggests
-(`pathological.phpt` holds the inputs that would). Five places keep it so, and each looks
-like something to simplify:
+(`pathological.phpt` and `linear-time.phpt` hold the inputs that would). These places keep it so,
+and each looks like something to simplify:
 
 - **A refused link is searched again from its next character, which lies inside its text.**
   Parsing that text again on every level doubles the work with each level of brackets, so a

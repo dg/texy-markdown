@@ -24,10 +24,11 @@ final class LineBreakModule extends Texy\Module
 {
 	public function register(Engine $engine): void
 	{
-		// a backslash or two spaces before a newline is a hard break; a bare newline is a soft one
+		// a backslash or two spaces before a newline is a hard break; a bare newline is a soft one;
+		// (*SKIP) prevents quadratic time on a long run of spaces inside a line
 		$engine->addInline(Syntax::EscapedBreak, '~\\\\\n~', $this->parseEscapedBreak(...));
-		$engine->addInline(Syntax::HardBreak, '~ {2,}\n~', $this->parseHardBreak(...));
-		$engine->addInline(Syntax::SoftBreak, '~[ \t]*\n[ \t]*~', $this->parseSoftBreak(...));
+		$engine->addInline(Syntax::HardBreak, '~ {2,}+(*SKIP)\n~', $this->parseHardBreak(...));
+		$engine->addInline(Syntax::SoftBreak, '~[ \t]*+(*SKIP)\n[ \t]*+~', $this->parseSoftBreak(...));
 	}
 
 

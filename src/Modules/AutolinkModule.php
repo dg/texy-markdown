@@ -56,7 +56,10 @@ final class AutolinkModule extends Texy\Module
 			'~' . self::Before . '(?:'
 			. '(?<www>www\.' . self::Domain . self::Path . ')'
 			. '|(?<url>(?:https?|ftp)://' . self::Domain . self::Path . ')'
-			. '|(?<mail>[a-zA-Z0-9.\-_+]++@' . self::Domain . ')'
+			// a domain ending in - or _ invalidates the address, it is not trimmed off
+			. '|(?<mail>[a-zA-Z0-9.\-_+]++@' . self::Domain . ')(?<![-_])'
+			// no address begins later in a run of characters that is none, only a link may
+			. '|(?:[a-zA-Z0-9.\-+]++|_(?!(?:www\.|(?:https?|ftp)://)' . self::Domain . '))++(*SKIP)(*FAIL)'
 			. ')~',
 			$this->parseExtended(...),
 		);
@@ -109,10 +112,7 @@ final class AutolinkModule extends Texy\Module
 	private function parseExtended(ParseContext $ctx, array $m, array $offsets): Nodes\InlineNode|Nodes\ContentNode|null
 	{
 		if ($m['mail'] !== null) {
-			// a domain ending in - or _ invalidates the address, it is not trimmed off
-			return preg_match('~[-_]$~', $m['mail'])
-				? null
-				: self::createExtendedLink('mailto:' . $m['mail'], $m['mail'], $offsets[0]);
+			return self::createExtendedLink('mailto:' . $m['mail'], $m['mail'], $offsets[0]);
 		}
 
 		$text = self::trimTrailing((string) ($m['www'] ?? $m['url']));
@@ -137,27 +137,21 @@ final class AutolinkModule extends Texy\Module
 	/** Drops the trailing punctuation and closing parentheses the link did not open. */
 	private static function trimTrailing(string $text): string
 	{
-		while (true) {
-			$trimmed = rtrim($text, '?!.,:*_~');
-			if ($trimmed !== $text) {
-				$text = $trimmed;
-				continue;
-			}
-
+		// a pattern looking for the end reads the whole text, so it is reversed and read from the start
+		$reversed = strrev($text);
+		$unopened = substr_count($text, ')') - substr_count($text, '(');
+		$length = 0;
+		// a trailing entity reference is not part of the link
+		while (preg_match('~[?!.,:*_\~]++|;[a-zA-Z0-9]++&|\)~A', $reversed, $m, 0, $length)) {
 			// a final ) belongs to the link only if the link opened it
-			if (str_ends_with($text, ')') && substr_count($text, ')') > substr_count($text, '(')) {
-				$text = substr($text, 0, -1);
-				continue;
+			if ($m[0] === ')' && --$unopened < 0) {
+				break;
 			}
 
-			// a trailing entity reference is not part of the link
-			if (preg_match('~&[a-zA-Z0-9]+;$~', $text, $entity)) {
-				$text = substr($text, 0, -strlen($entity[0]));
-				continue;
-			}
-
-			return $text;
+			$length += strlen($m[0]);
 		}
+
+		return substr($text, 0, strlen($text) - $length);
 	}
 
 

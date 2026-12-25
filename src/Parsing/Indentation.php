@@ -35,7 +35,8 @@ final class Indentation
 	public static function width(string $line, int $startColumn = 0): int
 	{
 		$column = $startColumn;
-		for ($i = 0; $i < strspn($line, " \t"); $i++) {
+		$length = strspn($line, " \t");
+		for ($i = 0; $i < $length; $i++) {
 			$column += $line[$i] === "\t" ? self::TabStop - $column % self::TabStop : 1;
 		}
 
