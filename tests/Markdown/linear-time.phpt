@@ -74,6 +74,7 @@ test('a run of characters an e-mail address may hold', function () {
 	$run = str_repeat('_a', 30_000);
 
 	Assert::contains('_a_a', convertInTime($run . ' a.', without: Syntax::Delimiter)); // without a dot, PCRE gives up at once
+	Assert::contains('_a_a', convertInTime(str_repeat($run, 10), without: Syntax::Delimiter));
 	Assert::contains('_a_a', convertInTime($run . '@example.com_', without: Syntax::Delimiter)); // no domain ends in _
 	Assert::contains('mailto:_a_a', convertInTime($run . '@example.com', without: Syntax::Delimiter));
 	Assert::contains('href="http://www.b.c">www.b.c</a>', convertInTime($run . '_www.b.c', without: Syntax::Delimiter)); // a link may begin in the run

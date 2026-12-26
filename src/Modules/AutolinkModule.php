@@ -54,14 +54,12 @@ final class AutolinkModule extends Texy\Module
 
 		$engine->addInline(
 			Syntax::AutolinkExtended,
-			'~' . self::Before . '(?:'
-			. '(?<www>www\.' . self::Domain . self::Path . ')'
-			. '|(?<url>(?:https?|ftp)://' . self::Domain . self::Path . ')'
-			// a domain ending in - or _ invalidates the address, it is not trimmed off
-			. '|(?<mail>[a-zA-Z0-9.\-_+]++@' . self::Domain . ')(?<![-_])'
-			// no address begins later in a run of characters that is none, only a link may
-			. '|(?:[a-zA-Z0-9.\-+]++|_(?!(?:www\.|(?:https?|ftp)://)' . self::Domain . '))++(*SKIP)(*FAIL)'
-			. ')~',
+			[
+				'~' . self::Before . '(?:(?<www>www\.)|(?:https?|ftp)://)' . self::Domain . self::Path . '~',
+				// no address begins later in a run of characters that is none (*SKIP);
+				// a domain ending in - or _ invalidates the address, it is not trimmed off
+				'~' . self::Before . '(?<mail>[a-zA-Z0-9.\-_+]++(*SKIP)@' . self::Domain . ')(?<![-_])~',
+			],
 			$this->parseExtended(...),
 		);
 	}
@@ -107,21 +105,21 @@ final class AutolinkModule extends Texy\Module
 
 
 	/**
-	 * @param  array{0: string, www: ?string, url: ?string, mail: ?string}  $m
+	 * @param  array{0: string, www?: ?string, mail?: string}  $m
 	 * @param  array{0: int, ...}  $offsets
 	 */
 	private function parseExtended(ParseContext $ctx, array $m, array $offsets): Nodes\InlineNode|Nodes\ContentNode|null
 	{
-		if ($m['mail'] !== null) {
+		if (isset($m['mail'])) {
 			return self::createExtendedLink('mailto:' . $m['mail'], $m['mail'], $offsets[0]);
 		}
 
-		$text = self::trimTrailing((string) ($m['www'] ?? $m['url']));
+		$text = self::trimTrailing($m[0]);
 		if (!preg_match('~^(?:www\.|(?:https?|ftp)://)' . self::Domain . '~', $text)) {
 			return null;
 		}
 
-		$link = self::createExtendedLink($m['www'] !== null ? 'http://' . $text : $text, $text, $offsets[0]);
+		$link = self::createExtendedLink(isset($m['www']) ? 'http://' . $text : $text, $text, $offsets[0]);
 		$rest = substr($m[0], strlen($text));
 		if ($rest === '') {
 			return $link;
