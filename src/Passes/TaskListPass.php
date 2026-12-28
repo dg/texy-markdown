@@ -19,7 +19,6 @@ use function strlen;
  * The marker is taken from the text of the item and recorded on it.
  *
  * Runs before InlineParsePass, while the item's content is still deferred text.
- *
  * @internal
  */
 final class TaskListPass

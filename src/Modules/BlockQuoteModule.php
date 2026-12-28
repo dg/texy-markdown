@@ -23,7 +23,6 @@ use function strlen;
 
 /**
  * `> quote`: strips one level of the marker and hands the rest back to the block parser.
- *
  * @internal
  */
 final class BlockQuoteModule extends Texy\Module

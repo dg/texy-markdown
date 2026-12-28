@@ -14,7 +14,6 @@ namespace Texy\Markdown\Parsing;
  * Several of these are consumed by more than one syntax, and a duplicated copy is
  * exactly how a fix that satisfies one spec example breaks another. In particular
  * BlockStarts has several consumers and Attr has two deliberately different variants.
- *
  * @internal
  */
 final class Patterns

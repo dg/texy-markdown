@@ -17,7 +17,6 @@ use function array_key_exists;
  * what the links of the inline content being read leave behind by their position. Syntax
  * handlers hold this object and Markdown::parse() resets it, so a Markdown instance is
  * reusable but not reentrant.
- *
  * @internal
  */
 final class ParseState

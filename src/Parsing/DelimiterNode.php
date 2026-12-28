@@ -14,7 +14,6 @@ use function strlen;
 
 /**
  * A run of `*`, `_` or `~` with its left/right-flanking classification, left to EmphasisPass to pair.
- *
  * @internal
  */
 final class DelimiterNode extends InlineNode

@@ -24,7 +24,6 @@ use function strlen;
 /**
  * `[text](/url "title")`, `[text][ref]`, `[ref]` and their `!` image variants.
  * References resolve at match time; an unresolvable one refuses the match.
- *
  * @internal
  */
 final class LinkModule extends Texy\Module

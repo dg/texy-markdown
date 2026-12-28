@@ -13,7 +13,6 @@ use const ENT_HTML5, ENT_QUOTES;
 
 /**
  * Unescaping and label normalization.
- *
  * @internal
  */
 final class Escaping

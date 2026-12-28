@@ -17,7 +17,6 @@ use function strlen;
 /**
  * Inline content the block phase has read but not parsed yet; InlineParsePass replaces it.
  * The lines of the text are trimmed, so $map leads each of them back to the source.
- *
  * @internal
  */
 final class DeferredNode extends InlineNode

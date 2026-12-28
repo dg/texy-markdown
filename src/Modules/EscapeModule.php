@@ -18,7 +18,6 @@ use Texy\Range;
 
 /**
  * Backslash escapes.
- *
  * @internal
  */
 final class EscapeModule extends Texy\Module

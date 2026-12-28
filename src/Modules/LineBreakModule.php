@@ -18,7 +18,6 @@ use function strlen;
 
 /**
  * Hard and soft line breaks.
- *
  * @internal
  */
 final class LineBreakModule extends Texy\Module

@@ -19,7 +19,6 @@ use function strlen;
 
 /**
  * Marks runs of `*`, `_` and of `~` for GFM strikethrough; the pairing is EmphasisPass's job.
- *
  * @internal
  */
 final class EmphasisModule extends Texy\Module

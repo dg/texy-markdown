@@ -13,7 +13,6 @@ use Texy\Modifier;
 /**
  * Markdown titles in the slots Texy's own syntax fills with them: a link's is the title of its
  * modifier, an image's the attribute of that name.
- *
  * @internal
  */
 final class Titles

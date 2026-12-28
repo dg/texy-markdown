@@ -25,7 +25,6 @@ use function strlen;
 /**
  * Bullet and ordered lists: collects the items, strips each one's indentation and
  * parses its content as blocks.
- *
  * @internal
  */
 final class ListModule extends Texy\Module

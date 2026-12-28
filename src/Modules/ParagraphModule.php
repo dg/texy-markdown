@@ -24,7 +24,6 @@ use function strlen;
 /**
  * Everything the block patterns did not claim: indented code blocks and paragraphs, read by
  * a line state machine. The inline content is left to InlineParsePass as a DeferredNode.
- *
  * @internal
  */
 final class ParagraphModule extends Texy\Module

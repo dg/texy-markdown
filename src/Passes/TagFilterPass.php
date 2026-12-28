@@ -17,7 +17,6 @@ use Texy\Nodes;
  *
  * This is what the extension does and no more - it is a rule of the GFM profile, not
  * sanitization and not a substitute for it; see Configurator::safeMode().
- *
  * @internal
  */
 final class TagFilterPass

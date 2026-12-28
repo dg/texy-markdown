@@ -16,7 +16,6 @@ use Texy\Parsing\BlockParser;
  * Multi-line constructs all consume the input line by line, and BlockParser::next()
  * cannot express in its type that group 0 always participates in a successful match.
  * This wraps that one detail so the handlers stay readable.
- *
  * @internal
  */
 final class Lines

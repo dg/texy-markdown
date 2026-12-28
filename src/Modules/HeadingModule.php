@@ -23,7 +23,6 @@ use function strlen;
  *
  * The module goes after the list and the thematic break on purpose: all of them can match
  * at the same offset and the block parser then decides by registration order.
- *
  * @internal
  */
 final class HeadingModule extends Texy\Module

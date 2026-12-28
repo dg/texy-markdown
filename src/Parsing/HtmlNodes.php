@@ -15,7 +15,6 @@ use function strlen;
 
 /**
  * Raw HTML as the nodes of the common AST, which the HTML policy can judge.
- *
  * @internal
  */
 final class HtmlNodes

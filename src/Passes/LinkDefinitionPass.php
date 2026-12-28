@@ -19,7 +19,6 @@ use function strlen;
 /**
  * Collects link reference definitions from the front of paragraphs; a paragraph that is
  * nothing but definitions disappears.
- *
  * @internal
  */
 final class LinkDefinitionPass

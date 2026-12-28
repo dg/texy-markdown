@@ -26,7 +26,6 @@ use function strlen;
  * at a blank line.
  *
  * Raw HTML tags, comments, processing instructions, declarations and CDATA.
- *
  * @internal
  */
 final class HtmlModule extends Texy\Module

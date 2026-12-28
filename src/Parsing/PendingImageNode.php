@@ -15,7 +15,6 @@ use Texy\Range;
  * An image. Its alt text is a node list, because Markdown allows markup inside it
  * and the markup has to go through delimiter pairing before it can be flattened.
  * No PendingImageNode survives the parse phase.
- *
  * @internal
  */
 final class PendingImageNode extends Nodes\InlineNode

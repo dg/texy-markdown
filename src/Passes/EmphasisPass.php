@@ -16,7 +16,6 @@ use Texy\Range;
 /**
  * The spec's "process emphasis" algorithm over the flat child list of one container.
  * A DelimiterNode left unpaired becomes literal text.
- *
  * @internal
  */
 final class EmphasisPass

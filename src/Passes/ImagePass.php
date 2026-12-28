@@ -15,7 +15,6 @@ use Texy\Nodes as TexyNodes;
 
 /**
  * Turns the parse-time image node into the core one, flattening its alternative text.
- *
  * @internal
  */
 final class ImagePass

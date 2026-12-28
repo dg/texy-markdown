@@ -13,7 +13,6 @@ use Texy\Parsing\ParseContext;
 
 /**
  * Asking about the block in front of the current match, for constructs that may not interrupt a paragraph.
- *
  * @internal
  */
 final class Paragraphs

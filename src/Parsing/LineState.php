@@ -17,7 +17,6 @@ use function strlen;
  * That is the whole condition for a lazy continuation line, and "the previous line was
  * not blank" is not the same question: after an indented code block or inside an open
  * fence there is no paragraph to continue, and the container has to end instead.
- *
  * @internal
  */
 final class LineState

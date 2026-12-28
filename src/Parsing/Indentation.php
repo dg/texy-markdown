@@ -16,7 +16,6 @@ use function strlen;
  * A tab advances to the next multiple of four columns, so indentation cannot be
  * measured in bytes. Expanding tabs up front is not an option either - it would
  * corrupt the content of code blocks.
- *
  * @internal
  */
 final class Indentation

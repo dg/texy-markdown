@@ -15,7 +15,6 @@ use Texy\Nodes;
  * Turns every soft line break into a hard one, as Config::$mergeLines = false asks.
  *
  * Runs after the image pass, so the alternative text of an image, already plain text, is out of reach.
- *
  * @internal
  */
 final class HardBreakPass

@@ -19,7 +19,6 @@ use function strlen;
 
 /**
  * `***`, `---` or `___` on a line of its own.
- *
  * @internal
  */
 final class ThematicBreakModule extends Texy\Module

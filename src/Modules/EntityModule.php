@@ -19,7 +19,6 @@ use function strlen;
 
 /**
  * `&amp;`, `&#35;`, `&#x22;`.
- *
  * @internal
  */
 final class EntityModule extends Texy\Module

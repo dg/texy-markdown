@@ -27,7 +27,6 @@ use function count, strlen;
  *
  * The pattern matches the header together with the delimiter row; the handler then
  * reads the body rows that follow.
- *
  * @internal
  */
 final class TableModule extends Texy\Module

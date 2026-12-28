@@ -16,7 +16,6 @@ use Texy\Parsing\ParseContext;
 
 /**
  * Runs the inline phase: replaces every DeferredNode by its parsed content.
- *
  * @internal
  */
 final class InlineParsePass

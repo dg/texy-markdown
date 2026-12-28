@@ -20,7 +20,6 @@ use function strlen;
  * `<https://example.com>`, `<user@example.com>` and GFM autolinks without pointy brackets:
  * `www.example.com`, a bare URL, a bare e-mail address. The pattern is greedy, the handler
  * trims trailing punctuation and unbalanced parentheses.
- *
  * @internal
  */
 final class AutolinkModule extends Texy\Module
